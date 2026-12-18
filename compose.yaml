@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: file:/app/data/app.db
+      NODE_ENV: production
+      PORT: 3001
+      CLIENT_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3001}
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./data:/app/data
